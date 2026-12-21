@@ -81,14 +81,31 @@ _dash = (
     .end()
 )
 
+_nano = (
+    Pattern()
+    .subexpression(any_of(Pattern().string("nano"), Pattern().string("xrb")))
+    .char("_")
+    .any_of_chars("13")
+    .exactly(59)
+    .any_of()
+    .char("1")
+    .range("3", "9")
+    .range("a", "k")
+    .range("m", "u")
+    .range("w", "z")
+    .end()
+)
+
 wallet = (
     Pattern()
     .start_of_input()
-    .subexpression(any_of(_bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash))
+    .subexpression(
+        any_of(_bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash, _nano)
+    )
     .end_of_input()
 )
 """Callable :class:`Pattern` for cryptocurrency-wallet address shapes:
-Bitcoin (legacy, SegWit, Bech32), Ethereum, Litecoin, Dogecoin, Dash.
+Bitcoin (legacy, SegWit, Bech32), Ethereum, Litecoin, Dogecoin, Dash, Nano.
 """
 
-del _bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash
+del _bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash, _nano

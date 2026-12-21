@@ -153,7 +153,7 @@ the :doc:`library pages <../../library/financial/index>`.
 .. py:data:: edify.library.wallet
 
    Callable :class:`Pattern` for cryptocurrency-wallet address shapes:
-   Bitcoin (legacy, SegWit, Bech32), Ethereum, Litecoin, Dogecoin, Dash.
+   Bitcoin (legacy, SegWit, Bech32), Ethereum, Litecoin, Dogecoin, Dash, Nano.
 
    Full description: :doc:`Wallet <../../library/financial/wallet>`
 
@@ -240,14 +240,31 @@ the :doc:`library pages <../../library/financial/index>`.
           .end()
       )
 
+      _nano = (
+          Pattern()
+          .subexpression(any_of(Pattern().string("nano"), Pattern().string("xrb")))
+          .char("_")
+          .any_of_chars("13")
+          .exactly(59)
+          .any_of()
+          .char("1")
+          .range("3", "9")
+          .range("a", "k")
+          .range("m", "u")
+          .range("w", "z")
+          .end()
+      )
+
       wallet = (
           Pattern()
           .start_of_input()
-          .subexpression(any_of(_bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash))
+          .subexpression(
+          any_of(_bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash, _nano)
+      )
           .end_of_input()
       )
 
-      del _bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash
+      del _bitcoin_legacy, _bitcoin_bech32, _ethereum, _litecoin, _dogecoin, _dash, _nano
 
-   **Emits** ``^(?:[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-z0-9]{25,89}|0x[a-fA-F0-9]{40}|[LM3][a-km-zA-HJ-NP-Z1-9]{26,33}|D[5-9A-HJ-NP-U][1-9A-HJ-NP-Za-km-z]{32}|X[1-9A-HJ-NP-Za-km-z]{33})$``
+   **Emits** ``^(?:[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-z0-9]{25,89}|0x[a-fA-F0-9]{40}|[LM3][a-km-zA-HJ-NP-Z1-9]{26,33}|D[5-9A-HJ-NP-U][1-9A-HJ-NP-Za-km-z]{32}|X[1-9A-HJ-NP-Za-km-z]{33}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})$``
 
